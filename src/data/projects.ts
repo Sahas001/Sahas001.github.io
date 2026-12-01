@@ -47,17 +47,34 @@ export const featuredProjects: Project[] = [
     name: "AgroGuard",
     area: "Deep learning",
     year: "2024",
-    role: "Team of 4",
+    role: "Team of 5",
     description:
-      "Upload a photo of a maize leaf and AgroGuard tells you which disease it has, if any, and how to treat it.",
-    pipeline: ["Leaf photo", "YOLO classifier", "Flask API", "Diagnosis and treatment"],
+      "Upload a photo of a corn, potato, rice or wheat leaf and AgroGuard tells you which disease it has, if any, and how to treat it.",
     highlights: [
-      "Image-classification model trained with Ultralytics YOLO on four classes: common rust, gray leaf spot, northern leaf blight and healthy.",
-      "A Flask API runs the model, only reports a disease above a confidence threshold, and returns treatment advice from a curated dataset.",
-      "React and TypeScript front end for uploading photos and reading the result.",
+      "YOLOv8 image classifier trained on about 10,000 labelled leaf images: ten diseases and pests across four crops, healthy leaves, and an invalid class that rejects photos of anything else. 94.3% top-1 accuracy on held-out test images.",
+      "A Flask API in Docker on Render runs the model, turns away low-confidence predictions, and returns symptoms, causes and treatment advice from a curated dataset.",
+      "React and TypeScript front end on GitHub Pages: drag, drop or paste a photo, works on phones, and installs as an app.",
     ],
-    stack: ["Python", "YOLO", "Flask", "React", "TypeScript"],
+    stack: ["Python", "YOLOv8", "Flask", "Docker", "React", "TypeScript"],
     githubLink: "https://github.com/Sahas001/AgroGuard",
+    liveLink: "https://sahas001.github.io/agroguard/",
+    shots: [
+      {
+        src: "/images/agroguard/diagnosis.png",
+        label: "Diagnosis",
+        alt: "AgroGuard showing a potato leaf diagnosed with late blight at 100% confidence, with treatment steps",
+      },
+      {
+        src: "/images/agroguard/upload.png",
+        label: "Upload",
+        alt: "AgroGuard's upload screen with a drop zone for a leaf photo and tips for an accurate result",
+      },
+      {
+        src: "/images/agroguard/crops.png",
+        label: "Crops",
+        alt: "The four supported crops, corn, potato, rice and wheat, with the diseases AgroGuard detects for each",
+      },
+    ],
   },
 ];
 
